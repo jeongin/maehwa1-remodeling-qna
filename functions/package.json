@@ -1,0 +1,11 @@
+{
+  "name": "maehwa1-functions",
+  "description": "매화마을1단지 Q&A 관리자 기능",
+  "main": "index.js",
+  "engines": { "node": "20" },
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "firebase-functions": "^6.0.0"
+  },
+  "private": true
+}

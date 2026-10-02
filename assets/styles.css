@@ -137,7 +137,8 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 .admin-box label { margin-bottom: 6px; }
 .admin-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
 .admin-log { margin-top: 12px; font-size: 0.8rem; line-height: 1.7; color: var(--text-muted); white-space: pre-wrap; word-break: break-all; }
-.admin-log .ok { color: #1f7a45; font-weight: 500; }
+.admin-log.ok, .admin-log .ok { color: #1f7a45; font-weight: 500; }
+.admin-log.bad { color: #dc2626; }
 .admin-log .bad { color: #dc2626; }
 .admin-log .note { margin-top: 6px; color: var(--accent2); }
 .roster { margin-top: 12px; max-height: 420px; overflow-y: auto; }
