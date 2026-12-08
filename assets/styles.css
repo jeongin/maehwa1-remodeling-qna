@@ -201,3 +201,11 @@ mark { background: #fff3b0; color: inherit; border-radius: 2px; padding: 0 1px; 
   .qa-answer { padding: 12px 12px 14px 44px; }
   .gate-box { padding: 32px 20px; }
 }
+
+/* ── 이주비 계산 ── */
+.loan-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+.loan-inputs { display: flex; gap: 8px; }
+.loan-radio { display: block; font-size: 0.88rem; margin: 4px 0; }
+#loanResult { margin-top: 14px; }
+.loan-row, .loan-total { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 0.9rem; }
+.loan-total { border: none; font-size: 1rem; color: var(--accent); }

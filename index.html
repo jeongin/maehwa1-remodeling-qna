@@ -92,6 +92,7 @@
     <button class="tab active" data-tab="notice">총회 안건 안내</button>
     <button class="tab" data-tab="faq">기존 질문/답변 찾기</button>
     <button class="tab" data-tab="board">질문 등록하기</button>
+    <button class="tab" data-tab="loan">이주비 계산</button>
     <button class="tab" id="tab-admin" data-tab="admin" hidden>조합원 관리</button>
   </div>
 </header>
@@ -131,6 +132,23 @@
   <div class="filter-row" id="boardFilters"></div>
   <div class="stats-bar" id="boardStats"></div>
   <div class="qa-list" id="boardList"><div class="spinner-wrap"><div class="spinner"></div></div></div>
+</main>
+
+<!-- ── 이주비 계산 ── -->
+<main id="panel-loan" hidden>
+  <div class="notice">
+    💰 <strong>이주비 대출 한도 계산</strong> — 10월 15일 이전 취득자는 종전자산 × 70%,
+    이후 취득자는 종후자산 × 40% 로 계산한 예상치입니다. 실제 한도는 금융기관 심사로 확정됩니다.
+  </div>
+  <div class="loan-card">
+    <div class="loan-inputs">
+      <input class="gate-input" id="loanDong" inputmode="numeric" placeholder="동">
+      <input class="gate-input" id="loanHo" inputmode="numeric" placeholder="호">
+    </div>
+    <label class="loan-radio"><input type="radio" name="loanBuy" value="early" checked> 10월 15일 이전 취득</label>
+    <label class="loan-radio"><input type="radio" name="loanBuy" value="late"> 10월 15일 이후 취득</label>
+    <div id="loanResult"></div>
+  </div>
 </main>
 
 <!-- ── 조합원 관리 (관리자 전용) ── -->
