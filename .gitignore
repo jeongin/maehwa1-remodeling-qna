@@ -5,3 +5,4 @@ package-lock.json
 residents.csv
 serviceAccount*.json
 *-firebase-adminsdk-*.json
+.ccgram-uploads/
