@@ -2,7 +2,7 @@ import { state, $ } from './core.js';
 import { getDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { db } from './core.js';
 
-/** 취득일이 2026-10-15 이전이면 종전자산 70%, 이후면 종후자산 40%. */
+/** 취득일이 2025-10-15 이전이면 종전자산 70%, 이후면 종후자산 40%. */
 const BEFORE_RATE = 0.7;
 const AFTER_RATE = 0.4;
 
