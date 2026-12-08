@@ -42,12 +42,14 @@ async function render() {
   $('loanResult').innerHTML = unit ? result(unit, early) : msg('해당 호수의 자료가 아직 없습니다.');
 }
 
-/** 로그인 상태가 바뀔 때 호출. 조합원은 본인 호수로 고정, 관리자는 자유 입력. */
+/** 로그인 상태가 바뀔 때 호출. 조합원은 본인 호수로 고정, 관리자만 동·호수를 입력한다. */
 export function syncLoan() {
-  const locked = !state.isAdmin && !!state.dong;
+  const admin = state.isAdmin;
+  $('loanInputs').hidden = !admin;
+  $('loanWho').hidden = admin || !state.dong;
+  $('loanWho').textContent = `${state.dong}동 ${state.ho}호`;
   $('loanDong').value = state.dong;
   $('loanHo').value = state.ho;
-  $('loanDong').disabled = $('loanHo').disabled = locked;
   render();
 }
 

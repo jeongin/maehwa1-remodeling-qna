@@ -209,3 +209,5 @@ mark { background: #fff3b0; color: inherit; border-radius: 2px; padding: 0 1px; 
 #loanResult { margin-top: 14px; }
 .loan-row, .loan-total { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 0.9rem; }
 .loan-total { border: none; font-size: 1rem; color: var(--accent); }
+.loan-who { font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+.loan-inputs[hidden], .loan-who[hidden] { display: none; }
