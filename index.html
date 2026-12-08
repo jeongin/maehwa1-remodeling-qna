@@ -137,7 +137,7 @@
 <!-- ── 이주비 계산 ── -->
 <main id="panel-loan" hidden>
   <div class="notice">
-    💰 <strong>이주비 대출 한도 계산</strong> — 10월 15일 이전 취득자는 종전자산 × 70%,
+    💰 <strong>이주비 대출 한도 계산</strong> — 2026-10-15 이전 취득자는 종전자산 × 70%,
     이후 취득자는 종후자산 × 40% 로 계산한 예상치입니다. 실제 한도는 금융기관 심사로 확정됩니다.
   </div>
   <div class="loan-card">
@@ -145,8 +145,8 @@
       <input class="gate-input" id="loanDong" inputmode="numeric" placeholder="동">
       <input class="gate-input" id="loanHo" inputmode="numeric" placeholder="호">
     </div>
-    <label class="loan-radio"><input type="radio" name="loanBuy" value="early" checked> 10월 15일 이전 취득</label>
-    <label class="loan-radio"><input type="radio" name="loanBuy" value="late"> 10월 15일 이후 취득</label>
+    <label class="loan-radio"><input type="radio" name="loanBuy" value="early" checked> 2026-10-15 이전 취득</label>
+    <label class="loan-radio"><input type="radio" name="loanBuy" value="late"> 2026-10-15 이후 취득</label>
     <div id="loanResult"></div>
   </div>
 </main>
@@ -156,6 +156,13 @@
   <div class="notice">
     🔑 <strong>조합원 계정 일괄 등록</strong> — <code>동,호수,비밀번호</code> 형식의 CSV 를 올리면
     계정이 만들어집니다. 비밀번호는 휴대폰 뒷 4자리를 넣으시면 되고, 조합원은 첫 입장 시 변경하게 됩니다.
+  </div>
+
+  <div class="admin-box">
+    <label>이주비 계산 자료 (CSV: 동,호수,종전자산,종후자산 — 원 단위)</label>
+    <textarea class="form-control" id="loanCsv" rows="4" placeholder="dong,ho,before,after&#10;101,101,850000000,1200000000"></textarea>
+    <div class="admin-actions"><button class="btn-primary" id="loanUpBtn">자료 저장</button></div>
+    <div class="admin-log" id="loanUpLog"></div>
   </div>
 
   <div class="admin-box">

@@ -1,7 +1,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signOut, deleteUser }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { collection, getDocs, doc, setDoc, serverTimestamp }
+import { collection, getDocs, doc, setDoc, serverTimestamp, writeBatch }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getFunctions, httpsCallable }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
@@ -183,8 +183,36 @@ function initReset() {
   });
 }
 
+/** 이주비 계산 자료 저장. 같은 호수는 덮어쓴다. */
+function initLoanUpload() {
+  $('loanUpBtn').addEventListener('click', async () => {
+    const say = (m, bad) => { $('loanUpLog').textContent = m; $('loanUpLog').className = 'admin-log ' + (bad ? 'bad' : 'ok'); };
+    const lines = $('loanCsv').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    if (lines.length && !/^\d/.test(lines[0])) lines.shift();
+    const rows = [];
+    for (const [i, line] of lines.entries()) {
+      const [dong, ho, before, after] = line.split(/[,\t]/).map(v => (v || '').trim().replace(/,/g, ''));
+      if (!/^\d{1,5}$/.test(dong) || !/^\d{1,5}$/.test(ho) || !(+before > 0) || !(+after > 0)) {
+        say(`${i + 1}번째 줄 형식 오류: "${line}"`, true); return;
+      }
+      rows.push({ dong, ho, before: +before, after: +after });
+    }
+    if (!rows.length) { say('내용이 비어 있습니다.', true); return; }
+    if (!confirm(`${rows.length}세대의 자료를 저장합니다. 이미 있는 호수는 덮어씁니다.`)) return;
+    try {
+      for (let i = 0; i < rows.length; i += 400) {
+        const batch = writeBatch(db);
+        rows.slice(i, i + 400).forEach(r => batch.set(doc(db, 'loan_units', `${r.dong}-${r.ho}`), r));
+        await batch.commit();
+      }
+      say(`${rows.length}세대 저장 완료.`);
+    } catch (e) { say(e.message, true); }
+  });
+}
+
 export function initAdmin() {
   initReset();
+  initLoanUpload();
   $('csvCheckBtn').addEventListener('click', check);
   $('csvRunBtn').addEventListener('click', run);
   $('rosterSearch').addEventListener('input', renderRoster);

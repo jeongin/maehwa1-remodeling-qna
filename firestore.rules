@@ -67,6 +67,15 @@ service cloud.firestore {
       allow delete: if isAdmin() || isAuthor();
     }
 
+    // 이주비 계산용 호수별 자산. 문서 ID 는 "동-호". 본인 호수와 관리자만 읽는다.
+    match /loan_units/{unit} {
+      allow read: if isAdmin()
+        || (verified()
+            && unit == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.dong
+                 + '-' + get(/databases/$(database)/documents/users/$(request.auth.uid)).data.ho);
+      allow write: if isAdmin();
+    }
+
     // 동·호수 명부. 본인과 관리자만 볼 수 있다.
     // 계정은 조합원 관리 탭에서 관리자가 일괄 등록한다.
     match /users/{uid} {
