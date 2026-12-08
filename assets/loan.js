@@ -5,16 +5,20 @@ import { db } from './core.js';
 /** 취득일이 2025-10-15 이전이면 종전자산 70%, 이후면 종후자산 40%. */
 const BEFORE_RATE = 0.7;
 const AFTER_RATE = 0.4;
+const MAX_LIMIT = 600000000; // 규제지역 이주비 대출 총한도
 
 const won = n => Math.floor(n).toLocaleString('ko-KR') + '원';
 
 function result(unit, early) {
   const base = early ? unit.before : unit.after;
   const rate = early ? BEFORE_RATE : AFTER_RATE;
+  const raw = base * rate;
   return `
     <div class="loan-row"><span>${early ? '종전자산' : '종후자산'}</span><b>${won(base)}</b></div>
     <div class="loan-row"><span>적용 비율</span><b>${rate * 100}%</b></div>
-    <div class="loan-total"><span>최대 이주비 한도(예상)</span><b>${won(base * rate)}</b></div>`;
+    ${raw > MAX_LIMIT ? `<div class="loan-row"><span>비율 적용 금액</span><b>${won(raw)}</b></div>
+    <div class="loan-row"><span>총한도 제한</span><b>${won(MAX_LIMIT)}</b></div>` : ''}
+    <div class="loan-total"><span>최대 이주비 한도(예상)</span><b>${won(Math.min(raw, MAX_LIMIT))}</b></div>`;
 }
 
 const msg = t => `<div class="empty-state"><p>${t}</p></div>`;
