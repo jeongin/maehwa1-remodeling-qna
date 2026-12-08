@@ -15,7 +15,7 @@ function result(unit, early) {
   const raw = base * rate;
   return `
     <div class="loan-row"><span>${early ? '종전자산' : '종후자산'}</span><b>${won(base)}</b></div>
-    <div class="loan-row"><span>적용 비율</span><b>${rate * 100}%</b></div>
+    <div class="loan-row"><span>LTV</span><b>${rate * 100}%</b></div>
     ${raw > MAX_LIMIT ? `<div class="loan-row"><span>비율 적용 금액</span><b>${won(raw)}</b></div>
     <div class="loan-row"><span>총한도 제한</span><b>${won(MAX_LIMIT)}</b></div>` : ''}
     <div class="loan-total"><span>최대 이주비 한도(예상)</span><b>${won(Math.min(raw, MAX_LIMIT))}</b></div>`;
