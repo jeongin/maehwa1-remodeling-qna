@@ -6,24 +6,23 @@ import { initPassword } from './password.js';
 import { initLoan, syncLoan } from './loan.js';
 import { initAdmin, loadRoster } from './admin.js';
 
-const TABS = ['notice', 'faq', 'board', 'loan', 'admin'];
+const TABS = ['loan', 'faq', 'board', 'admin'];
 
 /** 주소의 #탭 을 읽는다. 새로고침해도 보던 탭에 그대로 남게 하려는 것. */
 const tabFromHash = () => {
   const h = location.hash.slice(1);
-  return TABS.includes(h) ? h : 'notice';
+  return TABS.includes(h) ? h : 'loan';
 };
 
 function setTab(tab) {
-  state.tab = TABS.includes(tab) ? tab : 'notice';
+  state.tab = TABS.includes(tab) ? tab : 'loan';
   if (location.hash.slice(1) !== state.tab) location.hash = state.tab;
   applyTab();
 }
 
 function applyTab() {
-  if (state.tab === 'admin' && !state.isAdmin) state.tab = 'notice';
+  if (state.tab === 'admin' && !state.isAdmin) state.tab = 'loan';
   const tab = state.tab;
-  $('panel-notice').hidden = tab !== 'notice';
   $('panel-faq').hidden = tab !== 'faq';
   $('panel-board').hidden = tab !== 'board';
   $('panel-loan').hidden = tab !== 'loan';
@@ -31,7 +30,7 @@ function applyTab() {
   $('tab-admin').hidden = !state.isAdmin;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
   // FAQ 는 관리자만 등록. 질문 등록하기는 조합원과 관리자 모두 작성한다.
-  $('fab').hidden = !state.user || tab === 'notice' || tab === 'loan' || tab === 'admin'
+  $('fab').hidden = !state.user || tab === 'loan' || tab === 'admin'
     || (tab === 'faq' && !state.isAdmin);
   $('fab').title = tab === 'faq' ? '새 Q&A 추가' : '질문 작성';
 }
@@ -70,7 +69,7 @@ initAdmin();
 initLoan();
 
 initAuth(signedIn => {
-  setTab(signedIn ? tabFromHash() : 'notice');
+  setTab(signedIn ? tabFromHash() : 'loan');
   syncLoan();
   subscribeFaq();
   subscribeBoard();
