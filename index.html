@@ -154,33 +154,7 @@
 
 <!-- ── 조합원 관리 (관리자 전용) ── -->
 <main id="panel-admin" hidden>
-  <div class="notice">
-    🔑 <strong>조합원 계정 일괄 등록</strong> — <code>동,호수,비밀번호</code> 형식의 CSV 를 올리면
-    계정이 만들어집니다. 비밀번호는 휴대폰 뒷 4자리를 넣으시면 되고, 조합원은 첫 입장 시 변경하게 됩니다.
-  </div>
-
-  <div class="admin-box">
-    <label>이주비 계산 자료 (CSV: 동,호수,종전자산,종후자산 — 원 단위)</label>
-    <textarea class="form-control" id="loanCsv" rows="4" placeholder="dong,ho,before,after&#10;101,101,850000000,1200000000"></textarea>
-    <div class="admin-actions"><button class="btn-primary" id="loanUpBtn">자료 저장</button></div>
-    <div class="admin-log" id="loanUpLog"></div>
-  </div>
-
-  <div class="admin-box">
-    <label>CSV 파일</label>
-    <input type="file" id="csvFile" accept=".csv,text/csv" class="form-control">
-    <label style="margin-top:14px">또는 직접 붙여넣기</label>
-    <textarea class="form-control" id="csvText" rows="6" placeholder="dong,ho,password&#10;103,305,3166&#10;104,601,2921"></textarea>
-    <label style="margin-top:14px">등록 간격 (밀리초) — 길수록 한도에 덜 걸립니다</label>
-    <input type="number" id="csvDelay" class="form-control" value="600" min="0" max="5000" step="100">
-    <div class="admin-actions">
-      <button class="btn-cancel" id="csvCheckBtn">검사만</button>
-      <button class="btn-primary" id="csvRunBtn">등록 실행</button>
-    </div>
-    <div class="admin-log" id="csvLog"></div>
-  </div>
-
-  <div class="admin-box" id="resetBox" style="margin-top:24px"></div>
+  <div class="admin-box" id="resetBox"></div>
   <div class="stats-bar" id="rosterStats" style="margin-top:24px"></div>
   <div class="admin-box">
     <input type="text" id="rosterSearch" class="form-control" placeholder="동·호수로 검색">
