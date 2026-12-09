@@ -2,7 +2,7 @@ import { state, $ } from './core.js';
 import { getDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { db } from './core.js';
 
-/** 취득일이 2025-10-15 이전이면 종전자산 70%, 이후면 종후자산 40%. */
+/** 취득일이 2025-10-15 이전이면 LTV 70%, 이후면 40%. 기준 금액은 둘 다 종전자산. */
 const BEFORE_RATE = 0.7;
 const AFTER_RATE = 0.4;
 const MAX_LIMIT = 600000000; // 규제지역 이주비 대출 총한도
@@ -10,11 +10,11 @@ const MAX_LIMIT = 600000000; // 규제지역 이주비 대출 총한도
 const won = n => Math.floor(n).toLocaleString('ko-KR') + '원';
 
 function result(unit, early) {
-  const base = early ? unit.before : unit.after;
+  const base = unit.before;
   const rate = early ? BEFORE_RATE : AFTER_RATE;
   const raw = base * rate;
   return `
-    <div class="loan-row"><span>${early ? '종전자산' : '종후자산'}</span><b>${won(base)}</b></div>
+    <div class="loan-row"><span>종전자산</span><b>${won(base)}</b></div>
     <div class="loan-row"><span>LTV</span><b>${rate * 100}%</b></div>
     ${raw > MAX_LIMIT ? `<div class="loan-row"><span>비율 적용 금액</span><b>${won(raw)}</b></div>
     <div class="loan-row"><span>총한도 제한</span><b>${won(MAX_LIMIT)}</b></div>` : ''}
